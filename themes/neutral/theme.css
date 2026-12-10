@@ -1,0 +1,24 @@
+/* Neutral theme: placeholder colors for the unbranded app. Swap these when the new brand lands. */
+:root{
+  /* base surfaces and text */
+  --bg:#0a0d12; --surface:#141922; --surface2:#1c232e; --line:#2a3240;
+  --text:#f3f6fa; --muted:#93a0b2;
+
+  /* primary brand color (placeholder: blue) */
+  --primary:#1d5fd8; --primary-hi:#3b82f6; --primary-lo:#163a80; --primary-rgb:29,95,216;
+  /* accent (placeholder: ice blue) */
+  --accent:#38bdf8; --accent-lo:#0284c7; --accent-rgb:56,189,248; --on-accent:#03141d;
+
+  /* big Play button */
+  --play-top:#a5e4ff; --play-mid:#3b9cf6; --play-text:#03101d; --play-text-rgb:3,16,29; --play-glow-rgb:59,156,246;
+  /* Play button while playing (Stop) */
+  --stop-bg-1:#0b1a33; --stop-bg-2:#050b18; --stop-glow-rgb:59,130,246; --stop-ring-rgb:96,165,250;
+  /* Penalty button background */
+  --pen-bg-1:#06192a; --pen-bg-2:#030d17;
+  /* Intermission button label */
+  --int-text:#8ab8ff;
+
+  /* errors and destructive actions */
+  --danger:#cc0000; --danger-hi:#ff2a2a; --danger-hi-rgb:255,42,42;
+  --danger-bg:#2a0505; --danger-text:#ffd9d9; --danger-soft:#ff9a9a;
+}

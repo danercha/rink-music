@@ -95,3 +95,26 @@ Everything is saved on your phone only. After you've set up cues, go to **Settin
 ## Getting updates
 
 The app checks for a new version every time you open it. If you ever still see an old version, go to **Songs & settings → Settings → Get the latest version**. Your songs, cues and login are kept. The version number is shown just under that button.
+
+---
+
+## Themes (for developers)
+
+Everything team-specific lives in `themes/<name>/`; the app code (`index.html`, `app.js`, `songs.js`, `sw.js`) is brand-free.
+
+- `theme.css`: all colors, as CSS variables (`--primary`, `--accent`, the Play/Stop/Penalty button colors, etc.).
+- `theme.json`: page title, home-screen name, logo alt text, browser bar color.
+- `manifest.webmanifest`: install name and icons.
+- `logo.png`, `icon-180.png`, `icon-192.png`, `icon-512.png`.
+
+Two themes exist: `flames` (the default, what the live site uses) and `neutral` (placeholder name, colors and logo for the unbranded app).
+
+The repo root **is** the Flames build, so GitHub Pages needs no build step. To make a copy with another theme:
+
+```
+node tools/build-theme.mjs neutral          # -> dist/neutral/
+node tools/build-theme.mjs neutral www      # -> www/ (e.g. Capacitor's web folder)
+node tools/build-theme.mjs --check          # confirm index.html still matches themes/flames
+```
+
+To add a theme, copy `themes/neutral/` to `themes/<new-name>/` and edit those files. Starter songs (`songs.js`) are shared by all themes.
