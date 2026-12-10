@@ -1,4 +1,4 @@
-/* Blue Line Audio theme: colors taken from the app icon (navy #001344, cyan sound waves, ice-blue arc and stick tape). */
+/* Blue Line Soundboard theme: colors taken from the app icon (navy #001344, cyan sound waves, ice-blue arc and stick tape). */
 :root{
   /* base surfaces and text: deep navy, a shade darker than the icon so the icon still pops */
   --bg:#050b24; --surface:#0c1638; --surface2:#13204a; --line:#22305e;

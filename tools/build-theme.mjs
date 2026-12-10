@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Builds a copy of the app with a different theme, e.g. for the native iPad app:
-//   node tools/build-theme.mjs blue-line-audio      -> dist/blue-line-audio/
-//   node tools/build-theme.mjs blue-line-audio www  -> www/  (Capacitor's webDir)
-//   node tools/build-theme.mjs --check            -> checks index.html still matches themes/flames
+//   node tools/build-theme.mjs blue-line-soundboard      -> dist/blue-line-soundboard/
+//   node tools/build-theme.mjs blue-line-soundboard www  -> www/  (Capacitor's webDir)
+//   node tools/build-theme.mjs --check                   -> checks index.html still matches themes/flames
 //
 // The repo root IS the Flames build: GitHub Pages serves it as-is, no build step.
 // Every theme-specific piece lives in themes/<name>/:
