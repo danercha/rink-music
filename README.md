@@ -103,18 +103,18 @@ The app checks for a new version every time you open it. If you ever still see a
 Everything team-specific lives in `themes/<name>/`; the app code (`index.html`, `app.js`, `songs.js`, `sw.js`) is brand-free.
 
 - `theme.css`: all colors, as CSS variables (`--primary`, `--accent`, the Play/Stop/Penalty button colors, etc.).
-- `theme.json`: page title, home-screen name, logo alt text, browser bar color.
+- `theme.json`: page title, home-screen name, logo alt text, the two-part wordmark (second word in the accent color), browser bar color.
 - `manifest.webmanifest`: install name and icons.
-- `logo.png`, `icon-180.png`, `icon-192.png`, `icon-512.png`.
+- `logo.png`, `icon-180.png`, `icon-192.png`, `icon-512.png` (plus `icon-1024.png`, the full-bleed App Store master, where a theme has one).
 
-Two themes exist: `flames` (the default, what the live site uses) and `neutral` (placeholder name, colors and logo for the unbranded app).
+Two themes exist: `flames` (the default, what the live site uses) and `blue-line-audio` (the Blue Line Audio brand for the standalone iPad app).
 
 The repo root **is** the Flames build, so GitHub Pages needs no build step. To make a copy with another theme:
 
 ```
-node tools/build-theme.mjs neutral          # -> dist/neutral/
-node tools/build-theme.mjs neutral www      # -> www/ (e.g. Capacitor's web folder)
-node tools/build-theme.mjs --check          # confirm index.html still matches themes/flames
+node tools/build-theme.mjs blue-line-audio      # -> dist/blue-line-audio/
+node tools/build-theme.mjs blue-line-audio www  # -> www/ (e.g. Capacitor's web folder)
+node tools/build-theme.mjs --check              # confirm index.html still matches themes/flames
 ```
 
-To add a theme, copy `themes/neutral/` to `themes/<new-name>/` and edit those files. Starter songs (`songs.js`) are shared by all themes.
+To add a theme, copy `themes/blue-line-audio/` to `themes/<new-name>/` and edit those files. Starter songs (`songs.js`) are shared by all themes.
