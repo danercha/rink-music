@@ -8,7 +8,7 @@
   const API = "https://api.spotify.com/v1";
   // One fixed song per button.
   const SLOTS = { home: "Home goal", away: "Away goal", pre: "Pre Game", warm1: "Warm Up 1", warm2: "Warm Up 2", int1: "Intermission 1", int2: "Intermission 2", post: "Post Game" };
-  const APP_VERSION = "12";
+  const APP_VERSION = "13";
   const IS_IPAD = /iPad/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const DEV = IS_IPAD ? "iPad" : "phone";
   const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, "");

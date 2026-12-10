@@ -1,0 +1,24 @@
+/* Flames theme: the colors for the live Flames site. */
+:root{
+  /* base surfaces and text */
+  --bg:#0b0b0d; --surface:#151518; --surface2:#1e1e23; --line:#2b2b31;
+  --text:#f5f5f4; --muted:#9a9aa3;
+
+  /* primary brand color (Flames red): Home goal, buttons, glows */
+  --primary:#cc0000; --primary-hi:#ff2a2a; --primary-lo:#7a0000; --primary-rgb:204,0,0;
+  /* accent (Flames gold): wordmark, Penalty, highlights, tabs */
+  --accent:#ffc805; --accent-lo:#c79a00; --accent-rgb:255,200,5; --on-accent:#140f00;
+
+  /* big Play button: gold-to-red flame gradient */
+  --play-top:#ffd84a; --play-mid:#ff8a00; --play-text:#1a0500; --play-text-rgb:26,5,0; --play-glow-rgb:255,120,0;
+  /* Play button while playing (Stop) */
+  --stop-bg-1:#2a0606; --stop-bg-2:#120202; --stop-glow-rgb:255,30,30; --stop-ring-rgb:255,42,42;
+  /* Penalty button background */
+  --pen-bg-1:#1c1705; --pen-bg-2:#100d03;
+  /* Intermission button label */
+  --int-text:#ff6b6b;
+
+  /* errors and destructive actions */
+  --danger:#cc0000; --danger-hi:#ff2a2a; --danger-hi-rgb:255,42,42;
+  --danger-bg:#2a0505; --danger-text:#ffd9d9; --danger-soft:#ff9a9a;
+}

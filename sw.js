@@ -1,8 +1,8 @@
 // Keeps the app shell cached so it still opens on bad Wi-Fi. Spotify calls always go to the network.
 // Bump VERSION with every release (it must match APP_VERSION in app.js).
-const VERSION = "12";
+const VERSION = "13";
 const CACHE = "rinkmusic-v" + VERSION;
-const SHELL = ["./", "index.html", "app.js", "songs.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "logo.png", "fonts/oswald-latin-600-normal.woff2", "fonts/oswald-latin-700-normal.woff2"];
+const SHELL = ["./", "index.html", "app.js", "songs.js", "themes/flames/theme.css", "themes/flames/manifest.webmanifest", "themes/flames/icon-180.png", "themes/flames/icon-192.png", "themes/flames/icon-512.png", "themes/flames/logo.png", "fonts/oswald-latin-600-normal.woff2", "fonts/oswald-latin-700-normal.woff2"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))));
   self.skipWaiting();
