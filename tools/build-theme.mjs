@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // Builds a copy of the app with a different theme, e.g. for the native iPad app:
-//   node tools/build-theme.mjs neutral            -> dist/neutral/
-//   node tools/build-theme.mjs neutral www        -> www/  (Capacitor's webDir)
-//   node tools/build-theme.mjs --check            -> checks index.html still matches themes/flames
+//   node tools/build-theme.mjs blue-line-soundboard      -> dist/blue-line-soundboard/
+//   node tools/build-theme.mjs blue-line-soundboard www  -> www/  (Capacitor's webDir)
+//   node tools/build-theme.mjs --check                   -> checks index.html still matches themes/flames
 //
 // The repo root IS the Flames build: GitHub Pages serves it as-is, no build step.
 // Every theme-specific piece lives in themes/<name>/:
 //   theme.css             colors (CSS variables used by index.html)
-//   theme.json            names and text (page title, home-screen name, logo alt text, browser bar color)
+//   theme.json            names and text (page title, home-screen name, logo alt text, two-part wordmark, browser bar color)
 //   manifest.webmanifest  install name and icons
-//   logo.png, icon-180/192/512.png
+//   logo.png, icon-180/192/512.png (and optionally icon-1024.png, the App Store master)
 // This script copies the app, points index.html and sw.js at themes/<name>/ instead of
 // themes/flames/, swaps the text from theme.json, and only includes that one theme's folder.
 import fs from "node:fs";
@@ -28,6 +28,9 @@ const htmlParts = (t) => ({
   homeScreenTitle: `<meta name="apple-mobile-web-app-title" content="${t.homeScreenTitle}">`,
   themeColor: `<meta name="theme-color" content="${t.themeColor}">`,
   logoAlt: `alt="${t.logoAlt}"`,
+  // The heading on the setup screen and the header title; the second word is in the accent color.
+  wordmarkHero: `<h1>${t.wordmark[0]} <span>${t.wordmark[1]}</span></h1>`,
+  wordmarkTitle: `<div class="title">${t.wordmark[0]} <span>${t.wordmark[1]}</span></div>`,
 });
 
 function swap(text, file, from, to) {
@@ -53,7 +56,8 @@ function build(name, out) {
 
   for (const f of ["app.js", "songs.js", ".nojekyll"]) fs.copyFileSync(path.join(root, f), path.join(out, f));
   fs.cpSync(path.join(root, "fonts"), path.join(out, "fonts"), { recursive: true });
-  fs.cpSync(themeDir(name), path.join(out, "themes", name), { recursive: true });
+  // icon-1024.png is the App Store master for Xcode, not something the web app loads.
+  fs.cpSync(themeDir(name), path.join(out, "themes", name), { recursive: true, filter: (f) => path.basename(f) !== "icon-1024.png" });
 
   let html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const from = htmlParts(base), to = htmlParts(theme);

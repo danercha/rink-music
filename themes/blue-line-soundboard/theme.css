@@ -1,0 +1,24 @@
+/* Blue Line Soundboard theme: colors taken from the app icon (navy #001344, cyan sound waves, ice-blue arc and stick tape). */
+:root{
+  /* base surfaces and text: deep navy, a shade darker than the icon so the icon still pops */
+  --bg:#050b24; --surface:#0c1638; --surface2:#13204a; --line:#22305e;
+  --text:#f2f7ff; --muted:#8e9fc6;
+
+  /* primary brand color: the blue of the stick-tape stripes, brightened for buttons */
+  --primary:#1e6fe0; --primary-hi:#4c9bff; --primary-lo:#0a3d8f; --primary-rgb:30,111,224;
+  /* accent: the icon's cyan sound waves */
+  --accent:#22e6f5; --accent-lo:#0aa8c8; --accent-rgb:34,230,245; --on-accent:#001344;
+
+  /* big Play button: ice blue into cyan, navy text */
+  --play-top:#c2f4ff; --play-mid:#3fd0f0; --play-text:#001344; --play-text-rgb:0,19,68; --play-glow-rgb:63,208,240;
+  /* Play button while playing (Stop) */
+  --stop-bg-1:#0a1a48; --stop-bg-2:#030a26; --stop-glow-rgb:30,111,224; --stop-ring-rgb:113,224,254;
+  /* Penalty button background */
+  --pen-bg-1:#061a3a; --pen-bg-2:#020b20;
+  /* Intermission button label: the icon's ice-blue arc */
+  --int-text:#71e0fe;
+
+  /* errors and destructive actions */
+  --danger:#cc0000; --danger-hi:#ff2a2a; --danger-hi-rgb:255,42,42;
+  --danger-bg:#2a0505; --danger-text:#ffd9d9; --danger-soft:#ff9a9a;
+}
